@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>2027 Fortune jar</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #1f2a5c;
+            color: #fff4d6;
+            font-family: Georgia, serif;
+            text-align: center;
+        }
+
+        /* The lid */
+        .lid {
+            width: 120px;
+            height: 30px;
+            margin: 0 auto;
+            background: #e0a526;
+            border-radius: 8px;
+        }
+
+        /* The glass */
+        .glass {
+            width: 190px;
+            height: 240px;
+            margin: 0;
+            border: 5px solid #bfe3ff;
+            border-radius: 30px 30px 50px 50px;
+            background: rgba(191, 227, 255, 0.15);
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-end;
+            justify-content: center;
+            gap: 8px;
+            padding-bottom: 20px;
+        }
+
+        /* Folded notes */
+        .note {
+            width: 45px;
+            height: 28px;
+            background: #ff8fa3;
+            transform: rotate(-15deg);
+        }
+
+        .note:nth-child(even) {
+            background: #ffd966;
+            transform: rotate(20deg);
+        }
+
+        #jar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #fortune {
+            margin: 16px auto;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 60%, #6a2c91, #241552 45%, #0b0a2a);
+        }
+
+        body::before {
+            /* twinkling stars */
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image: radial-gradient(#fff 1px, transparent 2px), radial-gradient(#ffd966 1px, transparent 2px);
+            background-size: 90px 90px, 140px 140px;
+            background-position: 0 0, 40px 60px;
+            animation: twinkle 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from {
+                opacity: 0.2;
+            }
+
+            to {
+                opacity: 0.8;
+            }
+        }
+
+        h1 {
+            font-size: 40px;
+            color: #ffd966;
+            text-shadow: 0 0 10px #ffb300, 0 0 30px #ff4fa3;
+        }
+
+        .glass {
+            box-shadow: 0 0 25px #7fd4ff, inset 0 0 30px rgba(127, 212, 255, 0.5);
+        }
+
+        .lid {
+            box-shadow: 0 0 20px #ffb300;
+        }
+
+        .note {
+            animation: float 1.5s ease-in-out infinite alternate;
+        }
+
+        .note:nth-child(even) {
+            animation-delay: 0.7s;
+        }
+
+        @keyframes float {
+            to {
+                translate: 0 -12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>2027 Fortune jar</h1>
+    <p>Tap the jar to see your year.</p>
+
+    <div id="jar">
+        <div class="lid"></div>
+        <div class="glass">
+            <div class="note"></div>
+            <div class="note"></div>
+            <div class="note"></div>
+            <div class="note"></div>
+            <div class="note"></div>
+            <div class="note"></div>
+            <div class="note"></div>
+        </div>
+    </div>
+    <p id="fortune" style="font-size: 22px; max-width: 300px; min-height: 60px;"></p>
+
+    <script>
+        const fortunes = [
+            "You will learn a new skill.",
+            "A surprise message will make your day.",
+            "You will get a new opportunity.",
+            "You will get money.",
+            "A new friend is on the way.",
+            "Dare: compliment someone today.",
+            "Your hard work will be noticed.",
+            "Some one will surprise you.",
+            "You will have a child verysoon .",
+            "Good news on the way.",
+            "Favor and abadunce on the way.",
+            "You will laugh untill your stomach hurts.",
+            "Dare: write down one goal for 2027.",
+            "This is your year to shine.",
+            "A new partner.",
+            "You will visit a new place.",
+        ];
+
+        const jar = document.getElementById("jar");
+        jar.style.cursor = "pointer";
+
+        jar.addEventListener("click", function () {
+            const pick = Math.floor(Math.random() * fortunes.length);
+            document.getElementById("fortune").textContent = fortunes[pick];
+        });
+    </script>
+    <style>
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            25% {
+                transform: rotate(-8deg);
+            }
+
+            50% {
+                transform: rotate(8deg);
+            }
+
+            75% {
+                transform: rotate(-5deg);
+            }
+        }
+
+        .slide {
+            background: #fff4d6;
+            color: #1f2a5c;
+            padding: 16px;
+            border-radius: 8px;
+            animation: slide 0.6s ease-out 0.4s both;
+        }
+
+        @keyframes slide {
+            from {
+                opacity: 0;
+                transform: translateY(-60px) scale(0.3);
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            top: -10px;
+            width: 8px;
+            height: 14px;
+            pointer-events: none;
+            animation: fall 2s linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(720deg);
+            }
+        }
+    </style>
+
+    <script>
+        const note = document.getElementById("fortune");
+        const colors = ["#ff8fa3", "#ffd966", "#bfe3ff", "#9be59b"];
+
+        // Restart an animation each tap
+        function replay(element, name) {
+            element.classList.remove(name);
+            void element.offsetWidth;
+            element.classList.add(name);
+        }
+
+        jar.addEventListener("click", function () {
+            replay(jar, "shake");
+            replay(note, "slide");
+            for (let i = 0; i < 80; i++) {
+                const piece = document.createElement("div");
+                piece.className = "confetti";
+                piece.style.left = Math.random() * 100 + "vw";
+                piece.style.background = colors[i % colors.lenght];
+                piece.style.animationDelay = Math.random() * 0.5 + "s";
+                document.body.appendChild(piece);
+                setTimeout(function () { piece.remove(); }, 2600);
+            }
+        });
+    </script>
+    <script>
+        jar.addEventListener("click", function () {
+            const words = document.getElementById("fortune").textContent;
+            const voice = new SpeechSynthesisUtterance(words);
+            voice.lang = "en-US";
+            voice.rate = 0.9;  // speed
+            voice.rate = 1.2;  // higher = brighter voice
+
+            speechSynthesis.cancel(); // stop the last one
+            speechSynthesis.speak(voice);
+        });
+    </script>
+    <form id="wishForm" style="margin: 16px; position: relative;" <input id="wishInput" placeholder="Type your wish"
+        maxlength="80" required style="padding: 10px; border-radius: 8px; border: none; font-size: 16px;">
+        <button style="padding: 10px 14px; border-radius: 8px; border: none; " background: #ffd966; font-size: 16px;
+            cursor: pointer;>
+            Drop it in
+        </button>
+    </form>
+
+    <script>
+        document.getElementById("wishForm").addEventListener("submit", function (event) {
+            event.preventDefault();  // stop the page reloading
+            const input = document.getElementById("wishInput");
+            fortunes.push(input.value);
+
+            const paper = document.createElement("div");
+            paper.className = "note";
+            document.querySelector(".glass").appendChild(paper);
+
+            input.value = "";
+            input.placeholder = "Wish added! Tap the jar";
+        });
+    </script>
+</body>
+
+</html>
